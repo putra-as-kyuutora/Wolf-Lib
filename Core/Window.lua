@@ -26,8 +26,9 @@ function Window.new(config, screenGui, theme, animationManager, componentFactory
 	end
 	
 	-- Auto-adjust size for mobile
+	local ViewportSize = workspace.CurrentCamera.ViewportSize
 	local defaultSize = isMobile 
-		and UDim2.fromScale(0.95, 0.85)  -- Mobile: 95% width, 85% height
+		and UDim2.new(0, math.min(ViewportSize.X * 0.9, 500), 0, math.min(ViewportSize.Y * 0.75, 600))  -- Mobile: responsive with max limits
 		or UDim2.fromOffset(650, 500)    -- PC: Fixed 650x500
 	
 	config = Helpers.ValidateConfig(config, {
