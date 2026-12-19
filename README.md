@@ -12,12 +12,12 @@ CartoonUI is a complete, professional, modular UI framework for Roblox. It provi
 
 ### One-Line Demo:
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/examples/DeltaDemo.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/refs/heads/main/examples/DeltaDemo.lua"))()
 ```
 
 ### Load Library Only:
 ```lua
-local CartoonUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/LoaderDelta.lua"))()
+local CartoonUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/refs/heads/main/LoaderDelta.lua"))()
 
 -- Now create your UI
 local Library = CartoonUI.new()
@@ -81,7 +81,7 @@ Wolf-Lib/
 
 ```lua
 -- Load from GitHub
-local CartoonUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/LoaderDelta.lua"))()
+local CartoonUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/refs/heads/main/LoaderDelta.lua"))()
 
 -- Initialize
 local Library = CartoonUI.new()
@@ -349,7 +349,7 @@ See [`examples/DeltaDemo.lua`](examples/DeltaDemo.lua) for a comprehensive examp
 
 **Run it:**
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/examples/DeltaDemo.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/refs/heads/main/examples/DeltaDemo.lua"))()
 ```
 
 ---

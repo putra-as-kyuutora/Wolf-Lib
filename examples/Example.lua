@@ -5,7 +5,7 @@
 ]]
 
 -- Step 1: Load the library from GitHub (Delta executor)
-local CartoonUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/LoaderDelta.lua"))()
+local CartoonUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/refs/heads/main/LoaderDelta.lua"))()
 
 -- Step 2: Initialize the library
 local Library = CartoonUI.new()

@@ -3,14 +3,14 @@
 	GitHub: https://github.com/putra-as-kyuutora/Wolf-Lib.git
 	
 	Usage in Delta:
-	loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/LoaderDelta.lua"))()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/refs/heads/main/LoaderDelta.lua"))()
 ]]
 
 print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
 print("🎨 CartoonUI Modular Loader for Delta")
 print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
 
-local baseUrl = "https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/"
+local baseUrl = "https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/refs/heads/main/"
 
 -- Global module cache
 _G.CartoonUI_Modules = _G.CartoonUI_Modules or {}

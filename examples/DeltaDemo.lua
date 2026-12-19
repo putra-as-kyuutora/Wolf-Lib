@@ -3,7 +3,7 @@
 	Single loadstring version for easy execution
 	
 	Usage in Delta:
-	loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/examples/DeltaDemo.lua"))()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/refs/heads/main/examples/DeltaDemo.lua"))()
 ]]
 
 print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
@@ -17,7 +17,7 @@ local loadSuccess, loadError = pcall(function()
 	print("⏳ This will take 10-15 seconds (loading 25+ modules)...")
 	
 	-- Use the modular loader
-	local loaderUrl = "https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/LoaderDelta.lua"
+	local loaderUrl = "https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/refs/heads/main/LoaderDelta.lua"
 	CartoonUI = loadstring(game:HttpGet(loaderUrl))()
 	
 	if CartoonUI then

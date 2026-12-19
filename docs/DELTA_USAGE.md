@@ -10,20 +10,20 @@ CartoonUI dapat dijalankan langsung dari GitHub menggunakan Delta executor tanpa
 
 ### Method 1: Full Demo (Recommended)
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/DeltaDemo.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/refs/heads/main/examples/DeltaDemo.lua"))()
 ```
 ✅ **Working!** Shows all features with full interface
 
 ### Method 2: Load Library Only
 ```lua
-local CartoonUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/LoaderDelta.lua"))()
+local CartoonUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/refs/heads/main/LoaderDelta.lua"))()
 ```
 Then create your own interface
 
 ### Method 3: Quick Test
 ```lua
 -- Load library
-local CartoonUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/LoaderDelta.lua"))()
+local CartoonUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/refs/heads/main/LoaderDelta.lua"))()
 
 -- Create window
 local Window = CartoonUI.new():CreateWindow({

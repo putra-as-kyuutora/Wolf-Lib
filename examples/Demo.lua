@@ -16,7 +16,7 @@ local loadSuccess, loadError = pcall(function()
 	-- Try loading from GitHub (for executors like Delta)
 	if not game:GetService("RunService"):IsStudio() then
 		print("[CartoonUI] Loading from GitHub...")
-		local url = "https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/LoaderDelta.lua"
+		local url = "https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/refs/heads/main/LoaderDelta.lua"
 		CartoonUI = loadstring(game:HttpGet(url))()
 		print("[CartoonUI] Loaded from GitHub successfully!")
 	else

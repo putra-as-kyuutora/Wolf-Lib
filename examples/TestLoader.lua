@@ -5,7 +5,7 @@
 
 print("🧪 Testing module loading...")
 
-local url = "https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/Utilities/Tween.lua"
+local url = "https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/refs/heads/main/Utilities/Tween.lua"
 
 print("📥 Downloading:", url)
 local code = game:HttpGet(url, true)

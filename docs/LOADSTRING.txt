@@ -6,16 +6,16 @@
 📱 AUTO-DETECT MOBILE/DESKTOP - READY!
 
 📦 Full Demo (Recommended):
-loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/DeltaDemo.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/refs/heads/main/examples/DeltaDemo.lua"))()
 
 📚 Load Library Only:
-loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/LoaderDelta.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/refs/heads/main/LoaderDelta.lua"))()
 
 ════════════════════════════════════════════════
 
 🎯 Usage Example (Auto-Detect):
 
-local CartoonUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/LoaderDelta.lua"))()
+local CartoonUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/refs/heads/main/LoaderDelta.lua"))()
 local Library = CartoonUI.new()
 local Window = Library:CreateWindow({
     Title = "My GUI"
