@@ -65,11 +65,17 @@ local function githubRequire(modulePath)
 	local parentPath = path:match("^([^/]+)/") or ""
 	
 	-- Create smart script proxy that resolves requires
-	local scriptParentParent = setmetatable({}, {
+	local scriptParentParent = setmetatable({
+		Name = "",  -- Root has no name
+	}, {
 		__index = function(_, key)
 			-- When accessing script.Parent.Parent.Utilities, etc
-			return setmetatable({}, {
+			-- key = "Utilities", "Core", "Components", "Systems"
+			return setmetatable({
+				Name = key,
+			}, {
 				__index = function(_, moduleName)
+					-- moduleName = "Signal", "BaseElement", etc
 					-- Return a fake module that resolves when required
 					return {
 						Name = moduleName,
@@ -84,14 +90,16 @@ local function githubRequire(modulePath)
 		Name = parentPath,
 		Parent = scriptParentParent
 	}, {
-		__index = function(_, key)
+		__index = function(self, key)
 			-- When accessing script.Parent.XXX directly
 			if key == "Parent" then
 				return scriptParentParent
 			end
+			-- For same-folder requires like Tab.lua requiring Section.lua
+			-- script.Parent.Section should resolve to Core/Section
 			return {
 				Name = key,
-				_path = parentPath .. "/" .. key
+				_path = parentPath ~= "" and (parentPath .. "/" .. key) or key
 			}
 		end
 	})
