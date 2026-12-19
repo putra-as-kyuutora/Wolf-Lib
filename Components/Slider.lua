@@ -166,25 +166,41 @@ function Slider:_setupInteractions()
 		self:SetValue(clampedValue)
 	end
 	
+	-- Mouse input (desktop)
 	self.Maid:GiveTask(self.Knob.MouseButton1Down:Connect(function()
 		self.Dragging = true
 	end))
 	
+	-- Touch input (mobile) - Start drag
+	self.Maid:GiveTask(self.Knob.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.Touch then
+			self.Dragging = true
+		end
+	end))
+	
+	-- End dragging (both mouse and touch)
 	self.Maid:GiveTask(UserInputService.InputEnded:Connect(function(input)
-		if input.UserInputType == Enum.UserInputType.MouseButton1 then
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or 
+		   input.UserInputType == Enum.UserInputType.Touch then
 			self.Dragging = false
 		end
 	end))
 	
+	-- Dragging movement (both mouse and touch)
 	self.Maid:GiveTask(UserInputService.InputChanged:Connect(function(input)
-		if self.Dragging and input.UserInputType == Enum.UserInputType.MouseMovement then
+		if self.Dragging and 
+		   (input.UserInputType == Enum.UserInputType.MouseMovement or 
+		    input.UserInputType == Enum.UserInputType.Touch) then
 			updateSlider(input)
 		end
 	end))
 	
+	-- Click/tap on track to jump
 	self.Maid:GiveTask(self.TrackBackground.InputBegan:Connect(function(input)
-		if input.UserInputType == Enum.UserInputType.MouseButton1 then
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or
+		   input.UserInputType == Enum.UserInputType.Touch then
 			updateSlider(input)
+			self.Dragging = true
 		end
 	end))
 end

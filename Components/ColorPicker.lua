@@ -174,6 +174,14 @@ function ColorPicker:_createColorSwatch(color)
 		self:Toggle()
 	end)
 	
+	-- Touch support for mobile
+	swatch.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.Touch then
+			self:SetValue(color)
+			self:Toggle()
+		end
+	end)
+	
 	-- Hover effect
 	swatch.MouseEnter:Connect(function()
 		self.AnimationManager:CreateTween(swatch, 0.1, {Size = UDim2.fromOffset(36, 36)}):Play()
@@ -185,8 +193,16 @@ function ColorPicker:_createColorSwatch(color)
 end
 
 function ColorPicker:_setupInteractions()
+	-- Mouse click (desktop)
 	self.Maid:GiveTask(self.Header.MouseButton1Click:Connect(function()
 		if self.Enabled then
+			self:Toggle()
+		end
+	end))
+	
+	-- Touch support (mobile)
+	self.Maid:GiveTask(self.Header.InputBegan:Connect(function(input)
+		if self.Enabled and input.UserInputType == Enum.UserInputType.Touch then
 			self:Toggle()
 		end
 	end))
