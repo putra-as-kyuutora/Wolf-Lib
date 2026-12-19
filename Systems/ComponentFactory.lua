@@ -1,0 +1,91 @@
+--[[
+	ComponentFactory.lua
+	Factory for creating UI components with consistent configuration
+]]
+
+local ComponentFactory = {}
+ComponentFactory.__index = ComponentFactory
+
+function ComponentFactory.new(theme, animationManager)
+	local self = setmetatable({}, ComponentFactory)
+	
+	self.Theme = theme
+	self.AnimationManager = animationManager
+	
+	-- Load component modules
+	self.Components = {
+		Button = require(script.Parent.Parent.Components.Button),
+		Toggle = require(script.Parent.Parent.Components.Toggle),
+		Slider = require(script.Parent.Parent.Components.Slider),
+		Dropdown = require(script.Parent.Parent.Components.Dropdown),
+		Label = require(script.Parent.Parent.Components.Label),
+		Paragraph = require(script.Parent.Parent.Components.Paragraph),
+		Divider = require(script.Parent.Parent.Components.Divider),
+		ColorPicker = require(script.Parent.Parent.Components.ColorPicker),
+		TextInput = require(script.Parent.Parent.Components.TextInput),
+	}
+	
+	return self
+end
+
+function ComponentFactory:CreateButton(config, parent)
+	local button = self.Components.Button.new(config, self.Theme, self.AnimationManager)
+	button.Instance.Parent = parent
+	return button
+end
+
+function ComponentFactory:CreateToggle(config, parent)
+	local toggle = self.Components.Toggle.new(config, self.Theme, self.AnimationManager)
+	toggle.Instance.Parent = parent
+	return toggle
+end
+
+function ComponentFactory:CreateSlider(config, parent)
+	local slider = self.Components.Slider.new(config, self.Theme, self.AnimationManager)
+	slider.Instance.Parent = parent
+	return slider
+end
+
+function ComponentFactory:CreateDropdown(config, parent)
+	local dropdown = self.Components.Dropdown.new(config, self.Theme, self.AnimationManager)
+	dropdown.Instance.Parent = parent
+	return dropdown
+end
+
+function ComponentFactory:CreateLabel(config, parent)
+	local label = self.Components.Label.new(config, self.Theme, self.AnimationManager)
+	label.Instance.Parent = parent
+	return label
+end
+
+function ComponentFactory:CreateParagraph(config, parent)
+	local paragraph = self.Components.Paragraph.new(config, self.Theme, self.AnimationManager)
+	paragraph.Instance.Parent = parent
+	return paragraph
+end
+
+function ComponentFactory:CreateDivider(config, parent)
+	local divider = self.Components.Divider.new(config, self.Theme, self.AnimationManager)
+	divider.Instance.Parent = parent
+	return divider
+end
+
+function ComponentFactory:CreateColorPicker(config, parent)
+	local colorPicker = self.Components.ColorPicker.new(config, self.Theme, self.AnimationManager)
+	colorPicker.Instance.Parent = parent
+	return colorPicker
+end
+
+function ComponentFactory:CreateTextInput(config, parent)
+	local textInput = self.Components.TextInput.new(config, self.Theme, self.AnimationManager)
+	textInput.Instance.Parent = parent
+	return textInput
+end
+
+-- Placeholder methods for components not yet implemented
+function ComponentFactory:CreateKeybind(config, parent)
+	warn("Keybind component not yet implemented")
+	return nil
+end
+
+return ComponentFactory
