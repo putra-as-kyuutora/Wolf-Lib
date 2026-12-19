@@ -154,12 +154,44 @@ local function githubRequire(modulePath)
 		select = select,
 		unpack = unpack,
 		
-		-- Coroutine/Task
+		-- Coroutine/Task with fallbacks
 		coroutine = coroutine,
-		task = task,
-		wait = wait or task.wait,
-		delay = delay or task.delay,
-		spawn = spawn or task.spawn,
+		task = task or {
+			spawn = spawn or function(func, ...)
+				local args = {...}
+				coroutine.wrap(function()
+					func(unpack(args))
+				end)()
+			end,
+			wait = wait or function(duration)
+				local start = tick()
+				repeat until tick() - start >= (duration or 0)
+			end,
+			delay = delay or function(duration, func)
+				coroutine.wrap(function()
+					local start = tick()
+					repeat until tick() - start >= duration
+					func()
+				end)()
+			end
+		},
+		wait = wait or function(duration)
+			local start = tick()
+			repeat until tick() - start >= (duration or 0)
+		end,
+		delay = delay or function(duration, func)
+			coroutine.wrap(function()
+				local start = tick()
+				repeat until tick() - start >= duration
+				func()
+			end)()
+		end,
+		spawn = spawn or function(func, ...)
+			local args = {...}
+			coroutine.wrap(function()
+				func(unpack(args))
+			end)()
+		end,
 		
 		-- Control flow
 		pcall = pcall,
