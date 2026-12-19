@@ -29,16 +29,21 @@ function Window.new(config, screenGui, theme, animationManager, componentFactory
 	-- Check if on mobile platform
 	local isMobile = false
 	
-	-- Method 1: Touch without keyboard/mouse (most reliable for mobile)
-	if touchEnabled and not keyboardEnabled then
+	-- Method 1: Touch enabled = assume mobile (prioritize touch)
+	-- Even if keyboard is enabled (some executors enable it)
+	if touchEnabled then
 		isMobile = true
+		-- Only override if BOTH mouse AND keyboard are present (clear desktop)
+		if mouseEnabled and keyboardEnabled then
+			isMobile = false
+		end
 	end
 	
 	-- Method 2: GuiService detection (backup)
-	if not isMobile then
+	if not isMobile and touchEnabled then
 		local inset = GuiService:GetGuiInset()
 		-- Mobile devices usually have top bar inset
-		if inset.Y > 0 and touchEnabled then
+		if inset.Y > 0 then
 			isMobile = true
 		end
 	end
