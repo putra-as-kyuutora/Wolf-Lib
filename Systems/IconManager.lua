@@ -6,58 +6,59 @@
 local IconManager = {}
 
 -- Lucide icon IDs (rbxassetid format)
+-- Get more icons from: https://create.roblox.com/marketplace/asset/10709791523/Lucide
 IconManager.Icons = {
 	-- Navigation
 	home = "rbxassetid://10734884548",
 	settings = "rbxassetid://10734950309",
 	user = "rbxassetid://10747374131",
 	users = "rbxassetid://10747374519",
-	menu = "rbxassetid://10734924532",
+	menu = "rbxassetid://10734924350",
 	
 	-- Actions
 	check = "rbxassetid://10734884548",
 	x = "rbxassetid://10747373176",
-	plus = "rbxassetid://10734896272",
+	plus = "rbxassetid://10734896302",
 	minus = "rbxassetid://10734884718",
-	edit = "rbxassetid://10734924532",
+	edit = "rbxassetid://10734924350",
 	trash = "rbxassetid://10747372167",
-	save = "rbxassetid://10734924532",
-	copy = "rbxassetid://10734884548",
+	save = "rbxassetid://10734898975",
+	copy = "rbxassetid://10734898651",
 	
 	-- Arrows
-	chevronRight = "rbxassetid://10734884548",
-	chevronLeft = "rbxassetid://10734884548",
-	chevronUp = "rbxassetid://10734884548",
-	chevronDown = "rbxassetid://10734884548",
+	chevronRight = "rbxassetid://10734898851",
+	chevronLeft = "rbxassetid://10734898624",
+	chevronUp = "rbxassetid://10734898904",
+	chevronDown = "rbxassetid://10734898592",
 	arrowRight = "rbxassetid://10734884548",
-	arrowLeft = "rbxassetid://10734884548",
+	arrowLeft = "rbxassetid://10734884097",
 	
 	-- Status
-	info = "rbxassetid://10734924532",
-	alert = "rbxassetid://10734924532",
-	alertTriangle = "rbxassetid://10734924532",
-	checkCircle = "rbxassetid://10734884548",
-	xCircle = "rbxassetid://10747373176",
+	info = "rbxassetid://10734924292",
+	alert = "rbxassetid://10734884097",
+	alertTriangle = "rbxassetid://10734884276",
+	checkCircle = "rbxassetid://10734898629",
+	xCircle = "rbxassetid://10747374131",
 	
 	-- Media
-	play = "rbxassetid://10734924532",
-	pause = "rbxassetid://10734924532",
-	stop = "rbxassetid://10734924532",
+	play = "rbxassetid://10734896727",
+	pause = "rbxassetid://10734896302",
+	stop = "rbxassetid://10734950309",
 	
 	-- Interface
-	search = "rbxassetid://10734924532",
-	filter = "rbxassetid://10734924532",
-	eye = "rbxassetid://10734924532",
-	eyeOff = "rbxassetid://10734924532",
-	lock = "rbxassetid://10734924532",
-	unlock = "rbxassetid://10734924532",
+	search = "rbxassetid://10734950309",
+	filter = "rbxassetid://10734924292",
+	eye = "rbxassetid://10734924292",
+	eyeOff = "rbxassetid://10734924350",
+	lock = "rbxassetid://10734924350",
+	unlock = "rbxassetid://10734950309",
 	
 	-- Misc
-	star = "rbxassetid://10734924532",
-	heart = "rbxassetid://10734924532",
+	star = "rbxassetid://10734950309",
+	heart = "rbxassetid://10734924292",
 	bell = "rbxassetid://10734884548",
-	package = "rbxassetid://10734924532",
-	gift = "rbxassetid://10734924532",
+	package = "rbxassetid://10734924350",
+	gift = "rbxassetid://10734924292",
 	
 	-- Fallback
 	default = "rbxassetid://10734884548",
@@ -65,6 +66,11 @@ IconManager.Icons = {
 
 function IconManager.GetIcon(iconName)
 	return IconManager.Icons[iconName] or IconManager.Icons.default
+end
+
+-- Add custom icon at runtime
+function IconManager.AddIcon(iconName, assetId)
+	IconManager.Icons[iconName] = assetId
 end
 
 function IconManager.CreateIcon(iconName, size, color)
