@@ -1,9 +1,33 @@
 # CartoonUI - Roblox UI Library
 
 **Version:** 1.0.0  
-**Style:** Colorful Cartoon Roblox Interface
+**Style:** Colorful Cartoon Roblox Interface  
+**Executor Support:** ✅ Delta, ✅ Other HTTP executors
 
-CartoonUI is a complete, professional, modular UI framework for Roblox Studio. It provides reusable components with a vibrant cartoon visual identity, smooth animations, and a clean developer API.
+CartoonUI is a complete, professional, modular UI framework for Roblox. It provides reusable components with a vibrant cartoon visual identity, smooth animations, and a clean developer API. **Now loadable directly from GitHub via executors!**
+
+---
+
+## 🚀 Quick Start (Delta Executor)
+
+### One-Line Demo:
+```lua
+loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/examples/DeltaDemo.lua"))()
+```
+
+### Load Library Only:
+```lua
+local CartoonUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/LoaderDelta.lua"))()
+
+-- Now create your UI
+local Library = CartoonUI.new()
+local Window = Library:CreateWindow({
+    Title = "My Script",
+    Size = UDim2.fromOffset(650, 500)
+})
+```
+
+**Note:** Initial load takes 10-15 seconds (loads 25+ modules from GitHub)
 
 ---
 
@@ -22,50 +46,54 @@ CartoonUI is a complete, professional, modular UI framework for Roblox Studio. I
 
 ---
 
-## 📁 Project Structure
+## 📁 Repository Structure
 
 ```
-CartoonUI/
+Wolf-Lib/
 │
-├── init.lua                    # Main entry point
-├── Demo.lua                    # Comprehensive demo/example
+├── Core/                      # Core library classes
+├── Components/                # UI components
+├── Systems/                   # Supporting systems
+├── Utilities/                 # Helper modules
+├── Assets/                    # Icons, images
 │
-├── Core/
-│   ├── Library.lua            # Main library class
-│   ├── Window.lua             # Window container
-│   ├── Tab.lua                # Tab/page management
-│   ├── Section.lua            # Component container
-│   └── BaseElement.lua        # Base class for all components
+├── init.lua                   # Main entry point
+├── LoaderDelta.lua            # GitHub loader for executors
 │
-├── Components/
-│   ├── Button.lua             # Button component
-│   ├── Toggle.lua             # Toggle/switch component
-│   ├── Slider.lua             # Slider component
-│   ├── Dropdown.lua           # Dropdown menu
-│   ├── Label.lua              # Text label
-│   ├── Paragraph.lua          # Multi-line text
-│   └── Divider.lua            # Visual separator
+├── docs/                      # 📚 Documentation
+│   ├── INSTALLATION.md
+│   ├── DELTA_USAGE.md
+│   ├── QUICK_REFERENCE.md
+│   └── ...
 │
-├── Systems/
-│   ├── ThemeManager.lua       # Theme and styling
-│   ├── AnimationManager.lua   # Animation system
-│   ├── ComponentFactory.lua   # Component creation
-│   ├── IconManager.lua        # Icon management
-│   └── NotificationManager.lua # Notification system
-│
-└── Utilities/
-    ├── Signal.lua             # Custom event system
-    ├── Maid.lua               # Memory cleanup
-    ├── Helpers.lua            # Utility functions
-    ├── Tween.lua              # Animation helpers
-    └── Drag.lua               # Draggable UI
+└── examples/                  # 🎮 Examples & demos
+    ├── DeltaDemo.lua          # Full demo for Delta
+    ├── Demo.lua               # Comprehensive demo
+    ├── Example.lua            # Simple example
+    └── ...
 ```
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Usage
 
-### Basic Usage
+### For Delta Executor (Loadstring):
+
+```lua
+-- Load from GitHub
+local CartoonUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/LoaderDelta.lua"))()
+
+-- Initialize
+local Library = CartoonUI.new()
+
+-- Create window
+local Window = Library:CreateWindow({
+    Title = "My Interface",
+    Size = UDim2.fromOffset(650, 500)
+})
+```
+
+### For Roblox Studio (Local):
 
 ```lua
 -- Load the library
@@ -79,7 +107,7 @@ local Window = Library:CreateWindow({
     Title = "My Interface",
     Subtitle = "v1.0",
     Size = UDim2.fromOffset(650, 500)
-})
+}))
 
 -- Create a tab
 local Tab = Window:CreateTab({
@@ -317,26 +345,35 @@ Every component properly cleans up:
 
 ## 📝 Example: Complete Interface
 
-See `Demo.lua` for a comprehensive example showcasing all components and features.
+See [`examples/DeltaDemo.lua`](examples/DeltaDemo.lua) for a comprehensive example showcasing all components and features.
+
+**Run it:**
+```lua
+loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/examples/DeltaDemo.lua"))()
+```
 
 ---
 
 ## 🔧 Technical Details
 
 ### Requirements
-- Roblox Studio
+- Roblox Game (for executors) or Roblox Studio
+- HTTP requests enabled (HttpService for executors)
 - Luau scripting language
-- ModuleScript support
+
+### Executor Compatibility
+- ✅ **Delta** - Fully tested and working
+- ✅ **Other executors** - Should work if they support HttpGet and loadstring
 
 ### Dependencies
 - TweenService (built-in)
 - UserInputService (built-in)
 - CoreGui (built-in)
 
-### Compatibility
-- Designed for Roblox Studio experiences
-- Not compatible with exploit executors
-- Requires CoreGui access
+### Notes
+- **First load:** 10-15 seconds (loads 25+ modules from GitHub)
+- **Cached:** Instant on subsequent loads
+- **Mobile support:** Auto-detects and adjusts UI scale
 
 ---
 
