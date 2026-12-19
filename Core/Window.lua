@@ -16,9 +16,32 @@ setmetatable(Window, BaseElement)
 function Window.new(config, screenGui, theme, animationManager, componentFactory)
 	local self = setmetatable(BaseElement.new(theme, animationManager), Window)
 	
-	-- Detect device type
+	-- Detect device type (improved)
 	local UserInputService = game:GetService("UserInputService")
-	local isMobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+	local GuiService = game:GetService("GuiService")
+	
+	-- Multiple detection methods for accuracy
+	local touchEnabled = UserInputService.TouchEnabled
+	local mouseEnabled = UserInputService.MouseEnabled
+	local keyboardEnabled = UserInputService.KeyboardEnabled
+	local gamepadEnabled = UserInputService.GamepadEnabled
+	
+	-- Check if on mobile platform
+	local isMobile = false
+	
+	-- Method 1: Touch without keyboard/mouse (most reliable for mobile)
+	if touchEnabled and not keyboardEnabled then
+		isMobile = true
+	end
+	
+	-- Method 2: GuiService detection (backup)
+	if not isMobile then
+		local inset = GuiService:GetGuiInset()
+		-- Mobile devices usually have top bar inset
+		if inset.Y > 0 and touchEnabled then
+			isMobile = true
+		end
+	end
 	
 	-- Allow manual override via config
 	if config.ForceMobile ~= nil then
@@ -53,11 +76,13 @@ function Window.new(config, screenGui, theme, animationManager, componentFactory
 end
 
 function Window:_createWindow()
-	-- Log device detection
+	-- Log device detection with details
 	if self.IsMobile then
 		print("📱 Mobile device detected - Using responsive size")
+		print("   Touch: enabled, Keyboard: disabled")
 	else
 		print("💻 Desktop device detected - Using fixed size")
+		print("   Keyboard/Mouse available")
 	end
 	
 	-- Main window container

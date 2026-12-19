@@ -13,8 +13,9 @@ local Library = CartoonUI.new()
 -- Step 3: Create a window
 local Window = Library:CreateWindow({
 	Title = "My Game GUI",
-	Subtitle = "Player Control Panel",
-	Size = UDim2.fromOffset(600, 450)
+	Subtitle = "Player Control Panel"
+	-- Size auto-adjusts for mobile/desktop
+	-- Use ForceMobile = true to force mobile mode
 })
 
 -- Step 4: Create a tab
