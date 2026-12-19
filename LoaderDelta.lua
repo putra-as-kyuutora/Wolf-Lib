@@ -42,16 +42,24 @@ local function githubRequire(modulePath)
 	-- Download from GitHub
 	print("📦 Loading:", path)
 	local url = baseUrl .. path .. ".lua"
+	print("🔗 URL:", url)
 	
 	local success, code = pcall(function()
-		code = game:HttpGet(url, true)
+		return game:HttpGet(url, true)
 	end)
 	
-	if not success or not code then
+	if not success then
+		warn("❌ HTTP Request Failed!")
+		warn("    URL: " .. url)
+		warn("    Error: " .. tostring(code))
+		error("Failed to download " .. path)
+	end
+	
+	if not code or code == "" then
 		warn("❌ HTTP 404 - File not found!")
 		warn("    URL: " .. url)
 		warn("    Module: " .. path)
-		error("Failed to download " .. path .. ": " .. tostring(err))
+		error("Failed to download " .. path)
 	end
 	
 	-- Compile the code
