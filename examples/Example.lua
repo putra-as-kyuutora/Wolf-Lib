@@ -4,8 +4,8 @@
 	Copy this code to get started quickly
 ]]
 
--- Step 1: Require the library
-local CartoonUI = require(game.ReplicatedStorage.CartoonUI) -- Adjust path as needed
+-- Step 1: Load the library from GitHub (Delta executor)
+local CartoonUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/LoaderDelta.lua"))()
 
 -- Step 2: Initialize the library
 local Library = CartoonUI.new()

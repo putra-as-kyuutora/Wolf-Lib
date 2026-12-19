@@ -3,7 +3,7 @@
 	Single loadstring version for easy execution
 	
 	Usage in Delta:
-	loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/CartoonUI/DeltaDemo.lua"))()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/main/examples/DeltaDemo.lua"))()
 ]]
 
 print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
