@@ -12,19 +12,19 @@ print("Loading Separate Windows Demo...")
 local CartoonUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Lib/refs/heads/main/LoaderDelta.lua"))()
 local Library = CartoonUI.new()
 
--- ===== WINDOW 1: NAVIGATION (Left Side) =====
+-- ===== WINDOW 1: NAVIGATION (Top) =====
 print("Creating Navigation Window...")
 local NavWindow = Library:CreateWindow({
 	Title = "Navigation",
 	Subtitle = "Menu",
-	Size = UDim2.fromOffset(220, 500)
+	Size = UDim2.fromOffset(300, 250)  -- Smaller for mobile
 })
 
 print("Navigation Window created:", NavWindow)
 print("Navigation Instance:", NavWindow.Instance)
 
--- Position on the left side (centered left quarter)
-NavWindow.Instance.Position = UDim2.new(0.25, -110, 0.5, -250)
+-- Position at TOP CENTER (mobile-friendly)
+NavWindow.Instance.Position = UDim2.new(0.5, -150, 0, 20)  -- Centered top
 print("Navigation Position set to:", NavWindow.Instance.Position)
 
 -- Navigation Tab
@@ -40,8 +40,8 @@ local CategoriesSection = NavTab:CreateSection({
 
 -- Add visual indicator that this is the NAV window
 CategoriesSection:CreateParagraph({
-	Title = "🔵 NAVIGATION WINDOW",
-	Content = "This is the LEFT window. If you see this, multiple windows are working!"
+	Title = "🔵 NAVIGATION (TOP)",
+	Content = "This is the TOP window. Main content is BELOW."
 })
 
 CategoriesSection:CreateDivider()
@@ -124,19 +124,20 @@ InfoSection:CreateLabel({
 	Text = "Separate Windows Demo"
 })
 
--- ===== WINDOW 2: MAIN CONTENT (Right Side) =====
+-- ===== WINDOW 2: MAIN CONTENT (Bottom) =====
 print("Creating Main Content Window...")
 local MainWindow = Library:CreateWindow({
 	Title = "Main Content",
 	Subtitle = "Settings & Controls",
-	Size = UDim2.fromOffset(450, 500)
+	Size = UDim2.fromOffset(300, 350)  -- Smaller for mobile
 })
 
 print("Main Window created:", MainWindow)
 print("Main Instance:", MainWindow.Instance)
 
--- Position on the right side (centered right quarter)
-MainWindow.Instance.Position = UDim2.new(0.75, -225, 0.5, -250)
+-- Position at BOTTOM CENTER (below nav window)
+-- Nav is at y=20, height=250, so nav ends at 270 + gap 10 = 280
+MainWindow.Instance.Position = UDim2.new(0.5, -150, 0, 280)  -- Centered below nav
 print("Main Position set to:", MainWindow.Instance.Position)
 
 -- Verify both windows exist
@@ -160,15 +161,15 @@ local WelcomeSection = HomeTab:CreateSection({
 })
 
 WelcomeSection:CreateParagraph({
-	Title = "🟢 MAIN CONTENT WINDOW",
-	Content = "This is the RIGHT window. Look to the LEFT to see the Navigation window!"
+	Title = "🟢 MAIN CONTENT (BOTTOM)",
+	Content = "This is the BOTTOM window. Navigation is ABOVE. Scroll up to see it!"
 })
 
 WelcomeSection:CreateDivider()
 
 WelcomeSection:CreateParagraph({
 	Title = "Separate Windows Demo",
-	Content = "This demo shows two independent windows: Navigation (left) and Main Content (right). Click navigation buttons to see notifications!"
+	Content = "Two windows stacked vertically for mobile. Navigation on top, content on bottom."
 })
 
 WelcomeSection:CreateDivider()
@@ -479,14 +480,14 @@ MiscSection:CreateTextInput({
 wait(0.5)  -- Delay sedikit biar window sudah fully rendered
 Library:Notify({
 	Title = "✅ TWO WINDOWS LOADED!",
-	Description = "Look LEFT and RIGHT - you should see 2 separate windows!",
+	Description = "Scroll UP/DOWN - Navigation on top, Main content on bottom!",
 	Type = "success",
 	Duration = 6
 })
 
 print("\n✅ Separate Windows Demo loaded successfully!")
-print("📋 Navigation Window: LEFT (quarter left)")
-print("📋 Main Content Window: RIGHT (quarter right)")
-print("🎮 You should see TWO windows on screen!")
-print("👀 If you only see ONE window, the other might be off-screen")
-print("\n💡 TIP: Try dragging windows to see both!")
+print("📋 Navigation Window: TOP (centered, y=20)")
+print("📋 Main Content Window: BOTTOM (centered, y=280)")
+print("📱 Mobile-friendly: Stacked vertically!")
+print("🎮 Scroll up/down to see both windows!")
+print("\n💡 Both windows are CENTERED and don't overlap!")
