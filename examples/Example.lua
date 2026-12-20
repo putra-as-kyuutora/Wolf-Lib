@@ -25,7 +25,8 @@ local Window = Library:CreateWindow({
 	Title = "Admin Panel",
 	Subtitle = "Manage your game easily!",
 	Icon = "shield",
-	Size = UDim2.fromOffset(780, 480),
+	-- Size will auto-detect: PC = 650x500, Mobile = 90% x 75% (max 500x600)
+	-- Size = UDim2.fromOffset(780, 480), -- Uncomment to use custom size
 	Minimizable = true,
 	CloseButton = true,
 	ShowSeparator = true,
