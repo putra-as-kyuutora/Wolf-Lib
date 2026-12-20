@@ -13,14 +13,19 @@ local CartoonUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/put
 local Library = CartoonUI.new()
 
 -- ===== WINDOW 1: NAVIGATION (Left Side) =====
+print("Creating Navigation Window...")
 local NavWindow = Library:CreateWindow({
 	Title = "Navigation",
 	Subtitle = "Menu",
 	Size = UDim2.fromOffset(220, 500)
 })
 
--- Position on the left side
-NavWindow.Instance.Position = UDim2.new(0, 10, 0.5, -250)
+print("Navigation Window created:", NavWindow)
+print("Navigation Instance:", NavWindow.Instance)
+
+-- Position on the left side (centered left quarter)
+NavWindow.Instance.Position = UDim2.new(0.25, -110, 0.5, -250)
+print("Navigation Position set to:", NavWindow.Instance.Position)
 
 -- Navigation Tab
 local NavTab = NavWindow:CreateTab({
@@ -32,6 +37,14 @@ local CategoriesSection = NavTab:CreateSection({
 	Name = "Categories",
 	Description = "Select a page"
 })
+
+-- Add visual indicator that this is the NAV window
+CategoriesSection:CreateParagraph({
+	Title = "🔵 NAVIGATION WINDOW",
+	Content = "This is the LEFT window. If you see this, multiple windows are working!"
+})
+
+CategoriesSection:CreateDivider()
 
 -- Store current page
 local currentPage = "Home"
@@ -112,14 +125,28 @@ InfoSection:CreateLabel({
 })
 
 -- ===== WINDOW 2: MAIN CONTENT (Right Side) =====
+print("Creating Main Content Window...")
 local MainWindow = Library:CreateWindow({
 	Title = "Main Content",
 	Subtitle = "Settings & Controls",
 	Size = UDim2.fromOffset(450, 500)
 })
 
--- Position on the right side (220 + 10 gap = 230 offset from left nav)
-MainWindow.Instance.Position = UDim2.new(0, 240, 0.5, -250)
+print("Main Window created:", MainWindow)
+print("Main Instance:", MainWindow.Instance)
+
+-- Position on the right side (centered right quarter)
+MainWindow.Instance.Position = UDim2.new(0.75, -225, 0.5, -250)
+print("Main Position set to:", MainWindow.Instance.Position)
+
+-- Verify both windows exist
+print("\n=== WINDOW VERIFICATION ===")
+print("Total windows in Library:", #Library.Windows)
+print("Nav visible:", NavWindow.Instance.Visible)
+print("Main visible:", MainWindow.Instance.Visible)
+print("Nav parent:", NavWindow.Instance.Parent)
+print("Main parent:", MainWindow.Instance.Parent)
+print("========================\n")
 
 -- ===== HOME TAB =====
 local HomeTab = MainWindow:CreateTab({
@@ -131,6 +158,13 @@ local WelcomeSection = HomeTab:CreateSection({
 	Name = "Welcome",
 	Description = "Quick access"
 })
+
+WelcomeSection:CreateParagraph({
+	Title = "🟢 MAIN CONTENT WINDOW",
+	Content = "This is the RIGHT window. Look to the LEFT to see the Navigation window!"
+})
+
+WelcomeSection:CreateDivider()
 
 WelcomeSection:CreateParagraph({
 	Title = "Separate Windows Demo",
@@ -442,14 +476,17 @@ MiscSection:CreateTextInput({
 })
 
 -- Welcome notification
+wait(0.5)  -- Delay sedikit biar window sudah fully rendered
 Library:Notify({
-	Title = "Separate Windows Demo",
-	Description = "Two independent windows loaded! Use navigation (left) to switch pages.",
+	Title = "✅ TWO WINDOWS LOADED!",
+	Description = "Look LEFT and RIGHT - you should see 2 separate windows!",
 	Type = "success",
-	Duration = 5
+	Duration = 6
 })
 
-print("✅ Separate Windows Demo loaded successfully!")
-print("📋 Navigation Window: Left side")
-print("📋 Main Content Window: Right side")
-print("🎮 Try clicking navigation buttons!")
+print("\n✅ Separate Windows Demo loaded successfully!")
+print("📋 Navigation Window: LEFT (quarter left)")
+print("📋 Main Content Window: RIGHT (quarter right)")
+print("🎮 You should see TWO windows on screen!")
+print("👀 If you only see ONE window, the other might be off-screen")
+print("\n💡 TIP: Try dragging windows to see both!")
