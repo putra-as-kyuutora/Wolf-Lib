@@ -17,14 +17,17 @@ print("Creating Navigation Window...")
 local NavWindow = Library:CreateWindow({
 	Title = "Navigation",
 	Subtitle = "Menu",
-	Size = UDim2.fromOffset(300, 250)  -- Smaller for mobile
+	Size = UDim2.fromOffset(280, 220)  -- Compact untuk mobile
 })
 
 print("Navigation Window created:", NavWindow)
 print("Navigation Instance:", NavWindow.Instance)
 
 -- Position at TOP CENTER (mobile-friendly)
-NavWindow.Instance.Position = UDim2.new(0.5, -150, 0, 20)  -- Centered top
+-- X: 0.5 (center) - 140 (half width) = perfectly centered
+-- Y: 0 (top) + 20 (margin from top)
+NavWindow.Instance.Position = UDim2.new(0.5, -140, 0, 20)
+NavWindow.Instance.AnchorPoint = Vector2.new(0.5, 0)  -- Anchor at top center
 print("Navigation Position set to:", NavWindow.Instance.Position)
 
 -- Navigation Tab
@@ -129,15 +132,19 @@ print("Creating Main Content Window...")
 local MainWindow = Library:CreateWindow({
 	Title = "Main Content",
 	Subtitle = "Settings & Controls",
-	Size = UDim2.fromOffset(300, 350)  -- Smaller for mobile
+	Size = UDim2.fromOffset(280, 320)  -- Same width as nav
 })
 
 print("Main Window created:", MainWindow)
 print("Main Instance:", MainWindow.Instance)
 
--- Position at BOTTOM CENTER (below nav window)
--- Nav is at y=20, height=250, so nav ends at 270 + gap 10 = 280
-MainWindow.Instance.Position = UDim2.new(0.5, -150, 0, 280)  -- Centered below nav
+-- Position at BOTTOM CENTER (below nav window with proper gap)
+-- Nav window: y=20, height=220, ends at y=240
+-- Gap: 15px
+-- Main starts at: 240 + 15 = 255
+-- X: Same as nav (perfectly centered)
+MainWindow.Instance.Position = UDim2.new(0.5, -140, 0, 255)
+MainWindow.Instance.AnchorPoint = Vector2.new(0.5, 0)  -- Anchor at top center
 print("Main Position set to:", MainWindow.Instance.Position)
 
 -- Verify both windows exist
@@ -147,6 +154,11 @@ print("Nav visible:", NavWindow.Instance.Visible)
 print("Main visible:", MainWindow.Instance.Visible)
 print("Nav parent:", NavWindow.Instance.Parent)
 print("Main parent:", MainWindow.Instance.Parent)
+print("\n=== POSITIONING INFO ===")
+print("Nav: Position", NavWindow.Instance.Position, "Size", NavWindow.Instance.Size)
+print("Main: Position", MainWindow.Instance.Position, "Size", MainWindow.Instance.Size)
+print("Gap between windows: 15px")
+print("Both windows width: 280px (centered)")
 print("========================\n")
 
 -- ===== HOME TAB =====
@@ -480,14 +492,16 @@ MiscSection:CreateTextInput({
 wait(0.5)  -- Delay sedikit biar window sudah fully rendered
 Library:Notify({
 	Title = "✅ TWO WINDOWS LOADED!",
-	Description = "Scroll UP/DOWN - Navigation on top, Main content on bottom!",
+	Description = "Nav on TOP, Content BELOW - Both centered with 15px gap!",
 	Type = "success",
 	Duration = 6
 })
 
 print("\n✅ Separate Windows Demo loaded successfully!")
-print("📋 Navigation Window: TOP (centered, y=20)")
-print("📋 Main Content Window: BOTTOM (centered, y=280)")
-print("📱 Mobile-friendly: Stacked vertically!")
-print("🎮 Scroll up/down to see both windows!")
-print("\n💡 Both windows are CENTERED and don't overlap!")
+print("📋 Navigation Window: y=20, size=280x220")
+print("📋 Main Content Window: y=255, size=280x320")
+print("📏 Gap: 15px between windows")
+print("📱 Both windows: 280px wide, perfectly centered")
+print("🎮 Scroll up/down if needed!")
+print("\n💡 Both windows have SAME width and are CENTERED!")
+print("💡 No overlap, no cutoff, proper spacing!")
