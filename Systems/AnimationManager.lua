@@ -36,60 +36,71 @@ function AnimationManager:CreateTween(instance, duration, properties, easingStyl
 	return tween
 end
 
--- Button animations
-function AnimationManager:ButtonHover(button)
+-- Helper to get or create a UIScale child
+local function getScale(instance)
+	local scale = instance:FindFirstChild("_AnimScale")
+	if not scale then
+		scale = Instance.new("UIScale")
+		scale.Name = "_AnimScale"
+		scale.Scale = 1
+		scale.Parent = instance
+	end
+	return scale
+end
+
+-- Button animations (safe for both stacked and Row/AutomaticSize layouts)
+function AnimationManager:ButtonHover(button, hoverColor)
+	local targetColor = hoverColor or self.Theme.ElementHover
 	return self:CreateTween(button, self.Theme.HoverAnimationSpeed, {
-		BackgroundColor3 = self.Theme.ElementHover,
-		Size = UDim2.new(button.Size.X.Scale, button.Size.X.Offset, button.Size.Y.Scale, button.Size.Y.Offset + 2)
+		BackgroundColor3 = targetColor,
 	})
 end
 
-function AnimationManager:ButtonUnhover(button, originalColor, originalSize)
+function AnimationManager:ButtonUnhover(button, originalColor, _originalSize)
 	return self:CreateTween(button, self.Theme.HoverAnimationSpeed, {
 		BackgroundColor3 = originalColor,
-		Size = originalSize
 	})
 end
 
 function AnimationManager:ButtonClick(button)
-	local originalSize = button.Size
-	button.Size = UDim2.new(originalSize.X.Scale * 0.95, 0, originalSize.Y.Scale * 0.95, 0)
-	
-	return self:CreateTween(button, 0.1, {
-		Size = originalSize
+	local uiScale = getScale(button)
+	uiScale.Scale = 0.94
+
+	return self:CreateTween(uiScale, 0.14, {
+		Scale = 1,
 	}, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 end
 
 -- Toggle animations
 function AnimationManager:ToggleOn(indicator, track)
 	local tween1 = self:CreateTween(indicator, self.Theme.HoverAnimationSpeed, {
-		Position = UDim2.new(1, -indicator.Size.X.Offset - 2, 0.5, 0),
-		BackgroundColor3 = self.Theme.Success
+		Position = UDim2.new(1, -indicator.Size.X.Offset - 3, 0.5, 0),
+		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 	})
-	
+
 	local tween2 = self:CreateTween(track, self.Theme.HoverAnimationSpeed, {
-		BackgroundColor3 = self.Theme.Success
+		BackgroundColor3 = self.Theme.Success,
 	})
-	
+
 	tween1:Play()
 	tween2:Play()
-	
+
 	return tween1
 end
 
 function AnimationManager:ToggleOff(indicator, track)
 	local tween1 = self:CreateTween(indicator, self.Theme.HoverAnimationSpeed, {
-		Position = UDim2.new(0, 2, 0.5, 0),
-		BackgroundColor3 = self.Theme.TextSecondary
+		Position = UDim2.new(0, 3, 0.5, 0),
+		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 	})
-	
+
 	local tween2 = self:CreateTween(track, self.Theme.HoverAnimationSpeed, {
-		BackgroundColor3 = self.Theme.Element
+		BackgroundColor3 = self.Theme.BackgroundDark or self.Theme.Element,
 	})
-	
+
 	tween1:Play()
 	tween2:Play()
-	
+
 	return tween1
 end
 
@@ -160,14 +171,23 @@ function AnimationManager:SlideOut(instance, toPosition)
 	return tween
 end
 
--- Pop animation
+-- Pop animation (uses UIScale so UIStroke & layouts don't distort)
 function AnimationManager:Pop(instance)
-	local originalSize = instance.Size
-	instance.Size = UDim2.fromScale(0, 0)
+	local uiScale = getScale(instance)
+	uiScale.Scale = 0.85
 	instance.Visible = true
-	
-	return self:CreateTween(instance, 0.4, {
-		Size = originalSize
+
+	return self:CreateTween(uiScale, 0.3, {
+		Scale = 1,
+	}, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+end
+
+-- Subtle bounce scale animation
+function AnimationManager:Bounce(instance, startScale)
+	local uiScale = getScale(instance)
+	uiScale.Scale = startScale or 0.92
+	return self:CreateTween(uiScale, 0.16, {
+		Scale = 1,
 	}, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 end
 

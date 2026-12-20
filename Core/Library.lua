@@ -69,12 +69,18 @@ function Library:SetTheme(customTheme)
 	self.ThemeManager:UpdateTheme(customTheme)
 end
 
+function Library:SetPreset(presetName)
+	return self.ThemeManager:SetPreset(presetName)
+end
+
+function Library:GetPresets()
+	return ThemeManager.GetPresetNames()
+end
+
 function Library:_updateAllComponents()
-	-- Update animation manager theme
 	self.AnimationManager.Theme = self.Theme
-	
-	-- Note: In a full implementation, you would update all existing components
-	-- For now, new components will automatically use the updated theme
+	self.ComponentFactory.Theme = self.Theme
+	self.NotificationManager.Theme = self.Theme
 end
 
 function Library:Destroy()

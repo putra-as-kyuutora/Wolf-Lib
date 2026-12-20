@@ -67,6 +67,37 @@ function Helpers.Color3ToHex(color)
 	return string.format("#%02X%02X%02X", r, g, b)
 end
 
+-- Lighten a Color3 toward white (amount: 0..1)
+function Helpers.Lighten(color, amount)
+	amount = Helpers.Clamp(amount or 0.15, 0, 1)
+	return color:Lerp(Color3.fromRGB(255, 255, 255), amount)
+end
+
+-- Darken a Color3 toward black (amount: 0..1)
+function Helpers.Darken(color, amount)
+	amount = Helpers.Clamp(amount or 0.15, 0, 1)
+	return color:Lerp(Color3.fromRGB(0, 0, 0), amount)
+end
+
+-- Return true if a Color3 is visually light
+function Helpers.IsLightColor(color)
+	local luminance = 0.299 * color.R + 0.587 * color.G + 0.114 * color.B
+	return luminance > 0.62
+end
+
+-- Build a full variant palette from a single Color3
+function Helpers.MakeVariant(color)
+	return {
+		Fill = Helpers.Lighten(color, 0.08),
+		FillBottom = Helpers.Darken(color, 0.14),
+		Border = Helpers.Darken(color, 0.3),
+		SoftBg = Helpers.Lighten(color, 0.84),
+		SoftBorder = Helpers.Lighten(color, 0.58),
+		Text = Helpers.Darken(color, 0.28),
+		Icon = color,
+	}
+end
+
 -- Generate a unique ID
 function Helpers.GenerateID()
 	return tostring(tick()) .. tostring(math.random(1000, 9999))

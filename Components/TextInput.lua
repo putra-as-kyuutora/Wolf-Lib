@@ -39,7 +39,7 @@ function TextInput:_createTextInput()
 	self.Instance.Name = "TextInput"
 	self.Instance.BackgroundColor3 = self.Theme.Element
 	self.Instance.BorderSizePixel = 0
-	self.Instance.Size = UDim2.new(1, 0, 0, 55)
+	self.Instance.Size = UDim2.new(1, 0, 0, 76)
 	
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = self.Theme.CornerRadius
@@ -72,11 +72,17 @@ function TextInput:_createTextInput()
 	
 	-- Input box container
 	local inputContainer = Instance.new("Frame")
-	inputContainer.BackgroundColor3 = self.Theme.BackgroundDark
+	inputContainer.BackgroundColor3 = self.Theme.BackgroundLight or self.Theme.BackgroundDark
 	inputContainer.BorderSizePixel = 0
 	inputContainer.Position = UDim2.new(0, 0, 0, 23)
 	inputContainer.Size = UDim2.new(1, 0, 0, 32)
 	inputContainer.Parent = self.Instance
+
+	local inputStroke = Instance.new("UIStroke")
+	inputStroke.Color = self.Theme.Outline
+	inputStroke.Thickness = 1.5
+	inputStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	inputStroke.Parent = inputContainer
 	
 	local inputCorner = Instance.new("UICorner")
 	inputCorner.CornerRadius = UDim.new(0, 8)

@@ -59,12 +59,27 @@ IconManager.Icons = {
 	bell = "rbxassetid://10734884548",
 	package = "rbxassetid://10734924350",
 	gift = "rbxassetid://10734924292",
+	zap = "rbxassetid://10734884276",
+	bolt = "rbxassetid://10734884276",
+	refresh = "rbxassetid://10734898624",
+	barChart = "rbxassetid://10734898904",
+	clock = "rbxassetid://10734898629",
+	shield = "rbxassetid://10734924350",
 	
 	-- Fallback
 	default = "rbxassetid://10734884548",
 }
 
 function IconManager.GetIcon(iconName)
+	if type(iconName) == "string" then
+		-- Allow passing direct Roblox asset IDs or URLs
+		if string.sub(iconName, 1, 13) == "rbxassetid://" or string.sub(iconName, 1, 10) == "rbxasset://" or string.sub(iconName, 1, 4) == "http" then
+			return iconName
+		end
+		if string.match(iconName, "^%d+$") then
+			return "rbxassetid://" .. iconName
+		end
+	end
 	return IconManager.Icons[iconName] or IconManager.Icons.default
 end
 

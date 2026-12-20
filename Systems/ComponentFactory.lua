@@ -23,6 +23,9 @@ function ComponentFactory.new(theme, animationManager)
 		Divider = require(script.Parent.Parent.Components.Divider),
 		ColorPicker = require(script.Parent.Parent.Components.ColorPicker),
 		TextInput = require(script.Parent.Parent.Components.TextInput),
+		Banner = require(script.Parent.Parent.Components.Banner),
+		StatCard = require(script.Parent.Parent.Components.StatCard),
+		Row = require(script.Parent.Parent.Components.Row),
 		Panel = require(script.Parent.Parent.Components.Panel),
 		SplitContainer = require(script.Parent.Parent.Components.SplitContainer),
 	}
@@ -82,6 +85,30 @@ function ComponentFactory:CreateTextInput(config, parent)
 	local textInput = self.Components.TextInput.new(config, self.Theme, self.AnimationManager)
 	textInput.Instance.Parent = parent
 	return textInput
+end
+
+function ComponentFactory:CreateBanner(config, parent)
+	local banner = self.Components.Banner.new(config, self.Theme, self.AnimationManager)
+	if parent then
+		banner.Instance.Parent = parent
+	end
+	return banner
+end
+
+function ComponentFactory:CreateStatCard(config, parent)
+	local card = self.Components.StatCard.new(config, self.Theme, self.AnimationManager)
+	if parent then
+		card.Instance.Parent = parent
+	end
+	return card
+end
+
+function ComponentFactory:CreateRow(config, parent)
+	local row = self.Components.Row.new(config, self.Theme, self.AnimationManager, self)
+	if parent then
+		row.Instance.Parent = parent
+	end
+	return row
 end
 
 function ComponentFactory:CreatePanel(config, parent)

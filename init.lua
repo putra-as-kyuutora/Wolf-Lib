@@ -15,10 +15,19 @@
 ]]
 
 local Library = require(script.Core.Library)
+local ThemeManager = require(script.Systems.ThemeManager)
 
 local CartoonUI = {}
 
--- Create a new library instance
+-- Available built-in theme presets ("Red" is default)
+CartoonUI.Presets = ThemeManager.Presets
+
+-- Return list of available theme preset names
+function CartoonUI.GetPresets()
+	return ThemeManager.GetPresetNames()
+end
+
+-- Create a new library instance (accepts preset name string or custom theme table)
 function CartoonUI.new(customTheme)
 	return Library.new(customTheme)
 end

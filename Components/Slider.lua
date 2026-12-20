@@ -46,7 +46,7 @@ function Slider:_createSlider()
 	self.Instance.Name = "Slider"
 	self.Instance.BackgroundColor3 = self.Theme.Element
 	self.Instance.BorderSizePixel = 0
-	self.Instance.Size = UDim2.new(1, 0, 0, 55)
+	self.Instance.Size = UDim2.new(1, 0, 0, 66)
 	
 	-- Corner
 	local corner = Instance.new("UICorner")
@@ -132,7 +132,7 @@ function Slider:_createSlider()
 	-- Slider knob
 	self.Knob = Instance.new("TextButton")
 	self.Knob.Name = "Knob"
-	self.Knob.BackgroundColor3 = self.Theme.TextPrimary
+	self.Knob.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	self.Knob.BorderSizePixel = 0
 	self.Knob.AnchorPoint = Vector2.new(0.5, 0.5)
 	self.Knob.Position = UDim2.new(0, 0, 0.5, 0)
@@ -206,7 +206,8 @@ function Slider:_setupInteractions()
 end
 
 function Slider:_updateDisplay()
-	local percentage = (self.Value - self.Min) / (self.Max - self.Min)
+	local range = self.Max - self.Min
+	local percentage = range ~= 0 and Helpers.Clamp((self.Value - self.Min) / range, 0, 1) or 0
 	
 	self.TrackFill.Size = UDim2.new(percentage, 0, 1, 0)
 	self.Knob.Position = UDim2.new(percentage, 0, 0.5, 0)

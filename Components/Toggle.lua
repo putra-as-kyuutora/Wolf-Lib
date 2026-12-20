@@ -38,7 +38,7 @@ function Toggle:_createToggle()
 	self.Instance.Name = "Toggle"
 	self.Instance.BackgroundColor3 = self.Theme.Element
 	self.Instance.BorderSizePixel = 0
-	self.Instance.Size = UDim2.new(1, 0, 0, self.Theme.ButtonHeight)
+	self.Instance.Size = UDim2.new(1, 0, 0, self.Config.Description and 52 or (self.Theme.ButtonHeight or 42))
 	
 	-- Corner
 	local corner = Instance.new("UICorner")
@@ -105,7 +105,7 @@ function Toggle:_createToggle()
 	-- Track
 	self.Track = Instance.new("Frame")
 	self.Track.Name = "Track"
-	self.Track.BackgroundColor3 = self.Value and self.Theme.Success or self.Theme.Element
+	self.Track.BackgroundColor3 = self.Value and self.Theme.Success or (self.Theme.BackgroundDark or self.Theme.Element)
 	self.Track.BorderSizePixel = 0
 	self.Track.Size = UDim2.new(1, 0, 1, 0)
 	self.Track.Parent = self.ToggleButton
@@ -122,10 +122,10 @@ function Toggle:_createToggle()
 	-- Indicator
 	self.Indicator = Instance.new("Frame")
 	self.Indicator.Name = "Indicator"
-	self.Indicator.BackgroundColor3 = self.Value and self.Theme.Success or self.Theme.TextSecondary
+	self.Indicator.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	self.Indicator.BorderSizePixel = 0
 	self.Indicator.AnchorPoint = Vector2.new(0, 0.5)
-	self.Indicator.Position = self.Value and UDim2.new(1, -18, 0.5, 0) or UDim2.new(0, 2, 0.5, 0)
+	self.Indicator.Position = self.Value and UDim2.new(1, -19, 0.5, 0) or UDim2.new(0, 3, 0.5, 0)
 	self.Indicator.Size = UDim2.new(0, 16, 0, 16)
 	self.Indicator.Parent = self.Track
 	
