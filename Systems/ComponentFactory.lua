@@ -23,6 +23,8 @@ function ComponentFactory.new(theme, animationManager)
 		Divider = require(script.Parent.Parent.Components.Divider),
 		ColorPicker = require(script.Parent.Parent.Components.ColorPicker),
 		TextInput = require(script.Parent.Parent.Components.TextInput),
+		Panel = require(script.Parent.Parent.Components.Panel),
+		SplitContainer = require(script.Parent.Parent.Components.SplitContainer),
 	}
 	
 	return self
@@ -80,6 +82,22 @@ function ComponentFactory:CreateTextInput(config, parent)
 	local textInput = self.Components.TextInput.new(config, self.Theme, self.AnimationManager)
 	textInput.Instance.Parent = parent
 	return textInput
+end
+
+function ComponentFactory:CreatePanel(config, parent)
+	local panel = self.Components.Panel.new(config, self.Theme, self.AnimationManager, self)
+	if parent then
+		panel.Instance.Parent = parent
+	end
+	return panel
+end
+
+function ComponentFactory:CreateSplitContainer(config, parent)
+	local splitContainer = self.Components.SplitContainer.new(config, self.Theme, self.AnimationManager)
+	if parent then
+		splitContainer.Instance.Parent = parent
+	end
+	return splitContainer
 end
 
 -- Placeholder methods for components not yet implemented

@@ -329,6 +329,59 @@ function Window:SelectTab(tab)
 	end
 end
 
+--[[
+	CreatePanelLayout()
+	Creates a custom panel-based layout bypassing the default tab system
+	Returns a container frame where you can add Panel and SplitContainer components
+	
+	Usage:
+		local layout = window:CreatePanelLayout()
+		-- Add custom panels to layout
+]]
+function Window:CreatePanelLayout()
+	-- Hide default tab bar and content area
+	if self.TabBar then
+		self.TabBar.Visible = false
+	end
+	if self.ContentArea then
+		self.ContentArea.Visible = false
+	end
+	
+	-- Create custom layout container
+	local layoutContainer = Instance.new("Frame")
+	layoutContainer.Name = "CustomPanelLayout"
+	layoutContainer.BackgroundTransparency = 1
+	layoutContainer.BorderSizePixel = 0
+	layoutContainer.Position = UDim2.fromOffset(0, 50)  -- Below header
+	layoutContainer.Size = UDim2.new(1, 0, 1, -50)
+	layoutContainer.Parent = self.Instance
+	
+	self.PanelLayout = layoutContainer
+	return layoutContainer
+end
+
+--[[
+	CreatePanel(config)
+	Creates a Panel component that can be used in custom layouts
+	Must call CreatePanelLayout() first
+]]
+function Window:CreatePanel(config)
+	local Panel = require(script.Parent.Parent.Components.Panel)
+	local panel = Panel.new(config, self.Theme, self.AnimationManager, self.ComponentFactory)
+	return panel
+end
+
+--[[
+	CreateSplitContainer(config)
+	Creates a SplitContainer component for dividing layout areas
+	Must call CreatePanelLayout() first
+]]
+function Window:CreateSplitContainer(config)
+	local SplitContainer = require(script.Parent.Parent.Components.SplitContainer)
+	local splitContainer = SplitContainer.new(config, self.Theme, self.AnimationManager)
+	return splitContainer
+end
+
 function Window:Destroy()
 	for _, tab in ipairs(self.Tabs) do
 		tab:Destroy()
